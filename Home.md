@@ -1,0 +1,8 @@
+# Purpose
+The ntsc2mp4 project was started to allow me to convert a bunch of old VHS tapes to modern file formats.  I don't care much for degrading analog tapes, and I have the hardware needed to get rid of them.
+
+# Plan
+The venerable [ffmpeg](https://www.ffmpeg.org/) project can do a lot of the work, but there are a few things missing.  I'll be capturing and parsing the [VBI](https://en.wikipedia.org/wiki/Vertical_blanking_interval) data using the [ZVBI](http://zapping.sourceforge.net/ZVBI/) library as the audio and video are captured.  I will need to make sure that audio, video, and caption data remain synchronized even after 8 hours of continuous running, and that might require some modification of ffmpeg itself.
+
+# Video
+The selection of appropriate settings for video will require some experimentation.  Modern formats make it difficult to preserve the interlaced nature of the source video, so I'll see what level of deinterlacing I can do in real time.  The best technique is apparently "yadif", but it uses a lot of processing power.  The VHS source data will have a lot of noise, so I'll probably want to reduce the noise a little bit before the stream of fields hits the compressor (and possibly the deinterlacer).  For the h.264 compression, I'll probably want to use [x264](https://www.videolan.org/developers/x264.html) instead of hardware compression due to the enhanced quality, but only if I have the resources.
