@@ -18,3 +18,5 @@ The hardware I'm currently using is two secondhand [VIDBOX NW03](https://www.lin
 #                           ^^^ Port
 ```
 
+# Other Efforts
+* The [VHS to iTunes Compatible MP4](https://idle.run/vhs-convert) page from 2016 describes settings used under Windows with ffmpeg to convert VHS tapes at acceptable quality.  No mention is made of closed captions, and it is for PAL, not NTSC.  The actual [GitHub project](https://github.com/idlerun/vhs-convert/blob/master/README.md) has more details and includes settings related to noise reduction.
