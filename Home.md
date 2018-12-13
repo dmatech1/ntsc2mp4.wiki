@@ -7,6 +7,20 @@ The venerable [ffmpeg](https://www.ffmpeg.org/) project can do a lot of the work
 # Video
 The selection of appropriate settings for video will require some experimentation.  Modern formats make it difficult to preserve the interlaced nature of the source video, so I'll see what level of deinterlacing I can do in real time.  The best technique is apparently "yadif", but it uses a lot of processing power.  The VHS source data will have a lot of noise, so I'll probably want to reduce the noise a little bit before the stream of fields hits the compressor (and possibly the deinterlacer).  For the h.264 compression, I'll probably want to use [x264](https://www.videolan.org/developers/x264.html) instead of hardware compression due to the enhanced quality, but only if I have the resources.
 
+* Noise Reduction
+  * [Adaptive Temporal Averaging Denoiser](https://ffmpeg.org/ffmpeg-filters.html#atadenoise)
+  * [Denoise frames using Block-Matching 3D algorithm](https://ffmpeg.org/ffmpeg-filters.html#toc-bm3d)
+  * [Denoise frames using 2D DCT (frequency domain filtering)](https://ffmpeg.org/ffmpeg-filters.html#toc-dctdnoiz)
+  * [Denoise frames using 3D FFT](https://ffmpeg.org/ffmpeg-filters.html#fftdnoiz)
+  * [High precision/quality 3D denoise filter](https://ffmpeg.org/ffmpeg-filters.html#toc-hqdn3d-1)
+  * [Denoise frames using Non-Local Means algorithm](https://ffmpeg.org/ffmpeg-filters.html#toc-nlmeans-1)
+  * [Overcomplete Wavelet denoiser](https://ffmpeg.org/ffmpeg-filters.html#toc-owdenoise)
+  * [Wavelet based denoiser](https://ffmpeg.org/ffmpeg-filters.html#toc-vaguedenoiser)
+
+
+
+
+
 # Hardware
 The hardware I'm currently using is two secondhand [VIDBOX NW03](https://www.linuxtv.org/wiki/index.php/Honestech_Vidbox_NW03) devices using eMPIA [em28xx](https://www.linuxtv.org/wiki/index.php/Em28xx_devices) chips.  They're identical, so there's no way to differentiate them aside from by USB port.
 
